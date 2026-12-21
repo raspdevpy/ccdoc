@@ -207,11 +207,12 @@ Using Discord V2 embed-like components.
 | `{container:V2 Curls}`                      | Embed-like background for components                                            |
 | `{color:hex}`                               | Container border color. (hex or color name)                                     |
 | `{text:text}`                               | Regular text                                                                    |
-| `{section:Curls}`                           | A section can contain `{text}` with `{thumbnail}`, `{button}` or a `{spoiler}`. |
+| `{section:Curls}`                           | A section can contain `{text}` with `{thumbnail}`, `{button}`, `{menu_overflow}` or a `{spoiler}`. |
 | `{thumbnail:image url}`                     | Small image on the right side of section.                                       |
 | `{thumb:image url}`                         | Small image on the right side of section.                                       |
 | `{gallery:Image Curls}`                     | Can display up to 10 `{image}`'s.                                               |
-| `{row:Curls}`                               | A row can contain 5 `{button}`'s or 1 `{menu}`.                                 |
+| `{row:Curls}`                               | A row can contain 5 `{button}`'s/`{menu_overflow}`'s or 1 `{menu}`.              |
+| `{menu_overflow:Curls}`                     | A menu button with up to 8 action items.                                        |
 | `{separator:visible (yes/no):size (1/2)}` | Displays a separator line.                                                      |
 
 You can also use `{file}`, `{menu}` or `{spoiler}` inside of Components V2.
@@ -219,3 +220,53 @@ You can also use `{file}`, `{menu}` or `{spoiler}` inside of Components V2.
 <Callout title="Note">
 Discord V2 components are not required to be inside of `{container}`.
 </Callout>
+
+#### Overflow Menu
+
+An Overflow Menu is displayed as a button that opens a menu of action items when clicked. Use `{menu_overflow}` at the top level, inside `{row}`/`{container}`, or as a `{section}` accessory.
+
+```cc
+{menu_overflow:
+    {group=Group Name}
+    {button:label:style:emoji:id:newline:disabled:description}
+    {button:label:style:emoji:id:newline:disabled:description}
+
+    {group=Another Group}
+    {button:label:style:emoji:id:newline:disabled:description}
+}
+```
+
+- An Overflow Menu can have up to `8` groups and `8` action items in total (max `8` per group).
+- `{group=Name}` starts a new group with a header label. Buttons placed before the first group (or when no group is provided) are put into an unnamed group.
+- Each `{button}` accepts the same arguments as a normal `{button}` curl, plus an optional `description` as the 7th argument:
+  - <Arg name="label" /> - The text displayed on the action item.
+  - <Arg name="style" default="default" code="true" /> - The item style. Can be `default` (or `blurple`), `danger` (or `red`) or `link` (or `url`).
+  - <Arg name="emoji" default="None" /> - Emoji or emoji ID displayed next to the action item.
+  - <Arg name="id" /> - Action item ID for triggering a command, or a URL when using the `link` style.
+  - <Arg name="newline" default="no" code="true" /> - Kept for consistency with normal buttons.
+  - <Arg name="disabled" default="no" code="true" /> - Makes the action item disabled and unclickable. Can be `yes` or `no`.
+  - <Arg name="description" default="None" /> - Optional text displayed below the action item label.
+
+Example:
+```cc
+$sendMessage[
+    {menu_overflow:
+        {group=Moderation}
+        {button:Kick:danger::kick}
+        {button:Warn:default::warn}
+        {group=Links}
+        {button:Documentation:link::https://ccommandbot.com/guide}
+    }
+]
+```
+
+Without `{group}`, every `{button}` is placed in a single default group:
+
+```cc
+$sendMessage[
+    {menu_overflow:
+        {button:One:default::one}
+        {button:Two:danger::two}
+    }
+]
+```
