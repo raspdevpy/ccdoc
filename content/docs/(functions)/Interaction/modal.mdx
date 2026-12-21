@@ -91,6 +91,15 @@ $modal[Input]
     {value=option_2_id}
 }
 
+{input=
+    {name=Color Picker Name}
+    {type=color}
+    {id=color id}
+    {subtitle=Color subtitle (description)}
+    {required=yes/no}
+    {default=#ff0000}
+}
+
 ```
 
 #### Notes on input properties:
@@ -109,6 +118,21 @@ Specifies the input type for the input.
 - **`attachment/attach`:** A file upload input field.
 - **`radio`:** A multiple choice list where only **one** item can be selected (Min 2 options, Max 10).
 - **`checkbox`:** A multiple choice list where **several** items can be checked (Min 1 option, Max 10).
+- **`color/colorpicker/color_picker`:** A color picker input that lets the user choose a color.
+
+##### **default** (Color Picker)
+
+Sets the pre-selected color. Accepted formats:
+- Named color (e.g. `red`, `blurple`)
+- Hex color (e.g. `#ff0000` or `ff0000`)
+- `0x` hex (e.g. `0xff0000`)
+- RGB integer from `0` (`0x000000`) to `16777215` (`0xFFFFFF`)
+
+<Callout type="info">
+
+For color picker inputs, `$modalAnswer[input id]` (or `$modalAnswer[index]`) returns the selected color as an RGB integer (e.g. `7543579`).
+
+</Callout>
 
 #### Max Amount of Inputs
 
