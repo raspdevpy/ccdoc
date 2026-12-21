@@ -213,6 +213,7 @@ Using Discord V2 embed-like components.
 | `{gallery:Image Curls}`                     | Can display up to 10 `{image}`'s.                                               |
 | `{row:Curls}`                               | A row can contain 5 `{button}`'s/`{menu_overflow}`'s or 1 `{menu}`.              |
 | `{menu_overflow:Curls}`                     | A menu button with up to 8 action items.                                        |
+| `{collapsible:Curls}`                       | A collapsible section with a clickable title that shows/hides its content.       |
 | `{separator:visible (yes/no):size (1/2)}` | Displays a separator line.                                                      |
 
 You can also use `{file}`, `{menu}` or `{spoiler}` inside of Components V2.
@@ -268,6 +269,48 @@ $sendMessage[
     {menu_overflow:
         {button:One:default::one}
         {button:Two:danger::two}
+    }
+]
+```
+
+#### Collapsible
+
+A Collapsible groups components into an item with a clickable title that expands or collapses its content. Expanding/collapsing happens on the user's client and does not send an interaction.
+
+Use `{collapsible}` at the top level or inside `{container}`. Collapsibles cannot be nested inside another `{collapsible}`.
+
+```cc
+{collapsible:
+    {title=Title}
+    {desc=Optional description}
+    {expanded=yes/no}
+
+    {text:Content shown when expanded}
+    {row:
+        {button:Click:blurple::btn}
+    }
+}
+```
+
+- `{title=...}` starts a new item and becomes its label. Each `{title}` creates a separate Collapsible component.
+- `{desc=...}` / `{description=...}` sets the description of the current item (max 100 characters).
+- `{expanded=yes/no}` sets whether the item is expanded by default (defaults to `no`).
+- If no `{title}` is provided, the item uses `Details` as its label.
+- The label and description are plain text and do not support markdown.
+- Supported child components: `{text}`, `{section}`, `{gallery}`, `{separator}`, `{row}`, `{file}`, `{button}`, `{menu}`, `{menu_overflow}`.
+
+Example with multiple items:
+
+```cc
+$sendMessage[
+    {collapsible:
+        {title=Rules}
+        {desc=Server rules and guidelines}
+        {text:Be respectful and follow the rules.}
+
+        {title=Changelog}
+        {expanded=yes}
+        {text:Version 1.7.0 released!}
     }
 ]
 ```
