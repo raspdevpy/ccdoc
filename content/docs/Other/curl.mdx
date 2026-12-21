@@ -237,7 +237,8 @@ An Overflow Menu is displayed as a button that opens a menu of action items when
 ```
 
 - An Overflow Menu can have up to `8` groups and `8` action items in total (max `8` per group).
-- `{group=Name}` starts a new group with a header label. Buttons placed before the first group (or when no group is provided) are put into an unnamed group.
+- `{group=Name}` starts a new group with a header label. Buttons placed before the first group (or when no group is provided) are put into a group named `Options`.
+- Clicking an action item triggers the **[Button Click trigger](/Trigger/button)** using the action item's ID/custom ID, just like a normal button.
 - Each `{button}` accepts the same arguments as a normal `{button}` curl, plus an optional `description` as the 7th argument:
   - <Arg name="label" /> - The text displayed on the action item.
   - <Arg name="style" default="default" code="true" /> - The item style. Can be `default` (or `blurple`), `danger` (or `red`) or `link` (or `url`).
